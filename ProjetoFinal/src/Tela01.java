@@ -65,7 +65,7 @@ public class Tela01 extends JFrame {
 		contentPane.add(tfUsuario);
 		tfUsuario.setColumns(10);
 		
-		JButton btEntrar = new JButton("Entrar");
+		JButton btEntrar = new JButton("Comprar");
 		btEntrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
@@ -81,7 +81,7 @@ public class Tela01 extends JFrame {
 				
 			}
 		});
-		btEntrar.setBounds(107, 210, 89, 23);
+		btEntrar.setBounds(105, 201, 89, 23);
 		contentPane.add(btEntrar);
 		
 		tfSenha = new JPasswordField();
