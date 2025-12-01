@@ -1,5 +1,4 @@
 import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -73,8 +72,12 @@ public class Tela03 extends JFrame {
 		lblNewLabel_2.setBounds(218, 49, 46, 14);
 		contentPane.add(lblNewLabel_2);
 		
+		// Criar o JComboBox e adicionar as opções de carnes
 		JComboBox cbCarnes = new JComboBox();
 		cbCarnes.setBounds(273, 45, 104, 22);
+		cbCarnes.addItem("1 Carne");
+		cbCarnes.addItem("2 Carnes");
+		cbCarnes.addItem("3 Carnes");
 		contentPane.add(cbCarnes);
 		
 		JLabel lblNewLabel_3 = new JLabel("Queijo:");
@@ -82,7 +85,7 @@ public class Tela03 extends JFrame {
 		contentPane.add(lblNewLabel_3);
 		
 		JRadioButton rbSim = new JRadioButton("Sim");
-		rbSim.setBounds(268, 100, 46, 23);
+		rbSim.setBounds(268, 100, 64, 23);
 		contentPane.add(rbSim);
 		
 		JRadioButton rbNao = new JRadioButton("Não");
@@ -92,6 +95,5 @@ public class Tela03 extends JFrame {
 		JButton btFinalizar = new JButton("Finalizar");
 		btFinalizar.setBounds(177, 206, 89, 23);
 		contentPane.add(btFinalizar);
-
 	}
 }

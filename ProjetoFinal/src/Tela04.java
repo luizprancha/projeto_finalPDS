@@ -49,7 +49,7 @@ public class Tela04 extends JFrame {
 		contentPane.add(lblNewLabel);
 		
 		JTextArea taRevisao = new JTextArea();
-		taRevisao.setBounds(52, 68, 301, 124);
+		taRevisao.setBounds(66, 67, 301, 124);
 		contentPane.add(taRevisao);
 		
 		JButton btFinalizarPedido = new JButton("Finalizar");
