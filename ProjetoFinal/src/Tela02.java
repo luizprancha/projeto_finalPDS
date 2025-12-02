@@ -49,6 +49,7 @@ public class Tela02 extends JFrame {
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
         setContentPane(contentPane);
         contentPane.setLayout(null);
+        setLocationRelativeTo(null);
         
         JScrollPane scrollPane = new JScrollPane();
         scrollPane.setBounds(0, 230, 618, 159);
@@ -85,7 +86,7 @@ public class Tela02 extends JFrame {
         contentPane.add(lblNewLabel_1);
         
         JButton btAdiciona = new JButton("Adicionar lanche");
-        btAdiciona.setBounds(232, 184, 126, 23);
+        btAdiciona.setBounds(232, 184, 154, 23);
         contentPane.add(btAdiciona);
         
         // Adicionar ação ao botão
