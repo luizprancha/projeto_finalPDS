@@ -22,8 +22,6 @@ public class Tela01 extends JFrame {
     private String usuario = "prancha";
     private String senha = "luiz";
 
-    private String admin = "luiz";
-    private String senhadm = "prancha";
 
     public static void main(String[] args) {
         EventQueue.invokeLater(new Runnable() {
@@ -78,18 +76,10 @@ public class Tela01 extends JFrame {
                 if (user.equals(usuario) && pass.equals(senha)) {
                     JOptionPane.showMessageDialog(null, "Login de Usuário realizado!");
                     // abrir tela usuario
-                    Tela05 tela5 = new Tela05();
-                    tela5.setVisible(true);
-                    dispose();
-                } 
-                else if (user.equals(admin) && pass.equals(senhadm)) {
-                    JOptionPane.showMessageDialog(null, "Login de Administrador realizado!");
-
-                    // ABRIR PRÓXIMA TELA
                     Tela02 tela2 = new Tela02();
                     tela2.setVisible(true);
-                    dispose(); // Fecha a tela de login
-                }
+                    dispose();
+                } 
                 else {
                     JOptionPane.showMessageDialog(null, "Acesso negado!");
                 }
