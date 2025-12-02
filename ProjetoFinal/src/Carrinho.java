@@ -2,18 +2,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Carrinho {
-    // Lista estática para armazenar todos os lanches
+    // Lista para armazenar todos os lanches
     public static List<Pedido> listaDePedidos = new ArrayList<>();
     
-    // Referência estática para o pedido que está sendo editado na Tela03
+    // Referência para o pedido que está sendo editado na Tela03
     public static Pedido pedidoEmEdicao = null;
 
     public static void adicionarPedido(Pedido pedido) {
-        listaDePedidos.add(pedido);
+        listaDePedidos.add(pedido); //Adiciona um novo objeto Pedido à lista
     }
 
     public static void limparCarrinho() {
         listaDePedidos.clear();
-        pedidoEmEdicao = null;
+        pedidoEmEdicao = null; //Remove todos os itens do carrinho e zera a variável de controle de edição
     }
 }

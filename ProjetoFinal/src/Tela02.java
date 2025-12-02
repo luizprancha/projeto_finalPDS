@@ -54,24 +54,24 @@ public class Tela02 extends JFrame {
         table = new JTable(tableModel);
         scrollPane.setViewportView(table);
 
-        // ✅ AO CLICAR NA LINHA -> CONFIGURA PEDIDO PARA EDIÇÃO E ABRE TELA03
+        // pra quando clica na linha da tabela abri a tela 03
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 int linhaSelecionada = table.getSelectedRow();
 
                 if (linhaSelecionada != -1) {
-                    // ID do lanche na coluna 0, usado para buscar o objeto na lista
+                    // usa pra buscar o objeto na lista
                     int idDoLanche = (int) table.getValueAt(linhaSelecionada, 0); 
                     
-                    // Encontra o objeto Pedido na lista pelo ID
+                    // encontra o objeto da lista
                     Pedido pedidoSelecionado = Carrinho.listaDePedidos.stream()
                         .filter(p -> p.getNumeroLanche() == idDoLanche)
                         .findFirst()
                         .orElse(null);
 
                     if (pedidoSelecionado != null) {
-                        // Define o pedido selecionado como o pedido em edição
+                        // pedido selecionado como o pedido em edição
                         Carrinho.pedidoEmEdicao = pedidoSelecionado;
                         
                         Tela03 tela03 = new Tela03();
@@ -95,7 +95,7 @@ public class Tela02 extends JFrame {
         btAdiciona.setBounds(134, 269, 154, 23);
         contentPane.add(btAdiciona);
 
-        // ✅ BOTÃO COMPRAR -> ABRE TELA04 
+        // abre a tela 04 
         JButton btnNewButton = new JButton("Comprar");
         btnNewButton.addActionListener(e -> {
             Tela04 tela04 = new Tela04();
@@ -104,16 +104,16 @@ public class Tela02 extends JFrame {
         btnNewButton.setBounds(655, 269, 126, 23);
         contentPane.add(btnNewButton);
 
-        // ✅ AÇÃO DE ADICIONAR: CRIA UM NOVO OBJETO PEDIDO E ATUALIZA A TABELA
+        // cria um novo objeto e atualiza a tabela
         btAdiciona.addActionListener(e -> {
             String nomeLanche = tfNomeLanche.getText();
 
             if (!nomeLanche.isEmpty()) {
-                // 1. Cria o objeto Pedido e adiciona ao carrinho
+                // cria o objeto Pedido e adiciona ao carrinho
                 Pedido novoPedido = new Pedido(contador, nomeLanche);
                 Carrinho.adicionarPedido(novoPedido);
 
-                // 2. Adiciona à tabela na UI
+                // Adiciona à tabela na tela usuario
                 tableModel.addRow(new Object[]{contador, nomeLanche, 40.0});
                 contador++;
                 tfNomeLanche.setText("");

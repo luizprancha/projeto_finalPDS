@@ -1,4 +1,4 @@
-// Tela03.java (Modificada para usar o objeto Pedido em edição)
+// usa o objeto Pedido em edição
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.Font;
@@ -10,10 +10,10 @@ public class Tela03 extends JFrame {
 
     public Tela03() {
         
-        // Pega a referência do pedido que foi clicado na Tela02
+        // referencia do pedido na tela02
         Pedido pedido = Carrinho.pedidoEmEdicao;
 
-        // Se o pedido for nulo (abertura errada), não abre a tela.
+        // pedido for nulo, não abre a tela
         if (pedido == null) {
              JOptionPane.showMessageDialog(null, "Nenhum lanche selecionado para edição.");
              dispose();
@@ -28,8 +28,6 @@ public class Tela03 extends JFrame {
         setContentPane(contentPane);
         contentPane.setLayout(null);
         setLocationRelativeTo(null);
-
-        // --- Componentes UI --- (Mantidos iguais)
 
         JLabel lblNewLabel = new JLabel("Com");
         lblNewLabel.setFont(new Font("Tahoma", Font.PLAIN, 14));
@@ -62,7 +60,6 @@ public class Tela03 extends JFrame {
         cbAlface.setBounds(211, 299, 97, 23);
         contentPane.add(cbAlface);
 
-        // ComboBox Carnes - Estado inicial lido e setado no ComboBox
         JLabel lblNewLabel_2 = new JLabel("Carnes:");
         lblNewLabel_2.setBounds(392, 85, 46, 14);
         contentPane.add(lblNewLabel_2);
@@ -72,11 +69,12 @@ public class Tela03 extends JFrame {
         cbCarnes.addItem("1 Carne");
         cbCarnes.addItem("2 Carnes");
         cbCarnes.addItem("3 Carnes");
-        // Seta o item selecionado de acordo com o estado atual do Pedido
+        
+        // seta o item selecionado
         cbCarnes.setSelectedItem(pedido.getQuantidadeCarneRaw()); 
         contentPane.add(cbCarnes);
 
-        // Radio Buttons Queijo - Estado inicial lido do objeto Pedido
+        
         JLabel lblNewLabel_3 = new JLabel("Queijo:");
         lblNewLabel_3.setBounds(392, 161, 46, 14);
         contentPane.add(lblNewLabel_3);
@@ -93,7 +91,7 @@ public class Tela03 extends JFrame {
         grupo.add(rbSim);
         grupo.add(rbNao);
         
-        // Seta o radio button de acordo com o estado do Pedido
+        // Seta o radio button
         if (pedido.isComQueijo()) {
             rbSim.setSelected(true);
         } else {
@@ -105,10 +103,10 @@ public class Tela03 extends JFrame {
         btFinalizar.setBounds(279, 415, 89, 23);
         contentPane.add(btFinalizar);
 
-        // ✅ Ação FINALIZAR: SALVA OS DADOS DIRETAMENTE NO OBJETO PEDIDO
+        // finaliza mas salva os pedidos no objeto pedido
         btFinalizar.addActionListener(e -> {
 
-            // Salva as seleções no objeto 'pedido'
+            // salva as seleções no objeto 'pedido'
             pedido.setTomate(cbTomate.isSelected());
             pedido.setPicles(cbPicles.isSelected());
             pedido.setErvilha(cbErvilha.isSelected());
@@ -126,7 +124,7 @@ public class Tela03 extends JFrame {
                 pedido.setQueijo("Não informado");
             }
             
-            // Limpa a referência de edição para evitar modificações acidentais
+            // limpa a referência de edição
             Carrinho.pedidoEmEdicao = null; 
 
             dispose(); // Fecha somente a Tela03

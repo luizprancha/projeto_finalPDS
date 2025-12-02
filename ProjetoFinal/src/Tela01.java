@@ -40,7 +40,7 @@ public class Tela01 extends JFrame {
         setTitle("Login");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 332, 331);
-        setLocationRelativeTo(null);
+        setLocationRelativeTo(null); // centraliza a tela
 
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -73,17 +73,19 @@ public class Tela01 extends JFrame {
                 String user = tfUsuario.getText();
                 String pass = new String(tfSenha.getPassword());
 
-                if (user.equals(usuario) && pass.equals(senha)) {
-                    JOptionPane.showMessageDialog(null, "Login de Usuário realizado!");
+                if (user.equals(usuario) && pass.equals(senha)) {  // para verificar usuario e senha
+                    JOptionPane.showMessageDialog(null, "Login de Usuário realizado!"); // telinha de sucesso
+                    
                     // abrir tela usuario
                     Tela02 tela2 = new Tela02();
                     tela2.setVisible(true);
-                    dispose();
+                    dispose(); // fecha a tela
                 } 
                 else {
-                    JOptionPane.showMessageDialog(null, "Acesso negado!");
+                    JOptionPane.showMessageDialog(null, "Acesso negado!");  // para caso o usuario e senha tiver errado
                 }
-
+                
+                // limpar os campos
                 tfUsuario.setText("");
                 tfSenha.setText("");
             }

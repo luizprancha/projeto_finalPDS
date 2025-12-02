@@ -3,7 +3,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane; // Importado para usar a caixa de diálogo
+import javax.swing.JOptionPane;
 import java.awt.Font;
 import javax.swing.JTextArea;
 import javax.swing.JButton;
@@ -59,13 +59,13 @@ public class Tela04 extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				Carrinho.limparCarrinho(); 
 				
-				// ⭐️ ADIÇÃO DA MENSAGEM DE SUCESSO
+				// mensagem de sucesso
                 JOptionPane.showMessageDialog(null, 
                     "Seu pedido foi realizado com sucesso!", 
                     "Pedido Finalizado", 
                     JOptionPane.INFORMATION_MESSAGE);
                 
-				System.exit(0); // Fecha todas as telas (Finalizar)
+				System.exit(0); // Fecha todas as telas 
 			}
 		});
 		btFinalizar.setBounds(499, 500, 90, 23);
@@ -75,31 +75,31 @@ public class Tela04 extends JFrame {
 		btCancelar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Carrinho.pedidoEmEdicao = null; 
-				dispose(); 
+				dispose(); // fecha a tela 
 			}
 		});
 		btCancelar.setBounds(223, 500, 90, 23);
 		contentPane.add(btCancelar);
 
-		atualizarTexto();
+		atualizarTexto(); // gerar e exibir o resumo completo e formatado do pedido atual
 	}
 
 	private void atualizarTexto() {
-		StringBuilder sb = new StringBuilder();
-		List<Pedido> pedidos = Carrinho.listaDePedidos;
+		StringBuilder sb = new StringBuilder(); //Cria um objeto para construir o texto final do resumo
+		List<Pedido> pedidos = Carrinho.listaDePedidos;// pega a lista de todos os pedidos que estão no "carrinho"
         
         DecimalFormat df = new DecimalFormat("R$ #,##0.00");
 		
-		if (pedidos.isEmpty()) {
+		if (pedidos.isEmpty()) { //Se a lista estiver vazia ele adiciona a mensagem
 			sb.append("O carrinho de pedidos está vazio.");
 		} else {
 			sb.append("");
 			
-			for (Pedido pedido : pedidos) {
+			for (Pedido pedido : pedidos) { //Itera sobre cada objeto Pedido na lista
 				sb.append("Lanche ").append(pedido.getNumeroLanche())
 				  .append(": ").append(pedido.getNomeLanche()).append("\n");
 
-				List<String> modificacoes = pedido.getModificacoesFormatadas();
+				List<String> modificacoes = pedido.getModificacoesFormatadas(); //Verifica a lista de modificações
 				if (modificacoes.isEmpty()) {
 					sb.append("  - Sem modificações adicionais.\n");
 				} else {
@@ -111,8 +111,8 @@ public class Tela04 extends JFrame {
 			}
 
             // --- CÁLCULO E EXIBIÇÃO DO VALOR TOTAL ---
-            int totalLanches = pedidos.size();
-            double valorTotal = totalLanches * PRECO_POR_LANCHE;
+            int totalLanches = pedidos.size(); //Conta quantos lanches existem.
+            double valorTotal = totalLanches * PRECO_POR_LANCHE; //Calcula o valor total
             
             sb.append("\n===================================\n");
             sb.append("Número de Lanches: ").append(totalLanches).append("\n");
@@ -121,6 +121,6 @@ public class Tela04 extends JFrame {
             sb.append("===================================\n");
 		}
 
-		taRevisao.setText(sb.toString());
+		taRevisao.setText(sb.toString()); //Define todo o texto construído pelo StringBuilder como o conteúdo do componente de texto na interface
 	}
 }

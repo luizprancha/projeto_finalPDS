@@ -41,7 +41,7 @@ public class Pedido {
         return lista;
     }
 
-    // GETTERS E SETTERS (necessários para as Telas 02, 03 e 04)
+    // GETTERS E SETTERS para as Telas 02, 03 e 04
     public int getNumeroLanche() { return numeroLanche; }
     public String getNomeLanche() { return nomeLanche; }
     public void setAlface(boolean alface) { this.alface = alface; }
@@ -52,7 +52,7 @@ public class Pedido {
     public void setQuantidadeCarne(String quantidadeCarne) { this.quantidadeCarne = quantidadeCarne; }
     public void setQueijo(String queijo) { this.queijo = queijo; }
     
-    // Getters auxiliares para popular a Tela03
+    // Getters para a Tela03
     public boolean isAlface() { return alface; }
     public boolean isTomate() { return tomate; }
     public boolean isErvilha() { return ervilha; }
