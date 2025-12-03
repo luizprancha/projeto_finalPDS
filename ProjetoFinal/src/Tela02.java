@@ -11,6 +11,8 @@ import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class Tela02 extends JFrame {
 
@@ -22,12 +24,14 @@ public class Tela02 extends JFrame {
     private int contador = 1; // ID do Lanche para a tabela
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(() -> {
-            try {
-                Tela02 frame = new Tela02();
-                frame.setVisible(true);
-            } catch (Exception e) {
-                e.printStackTrace();
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                try {
+                    Tela02 frame = new Tela02();
+                    frame.setVisible(true);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
         });
     }
@@ -54,26 +58,24 @@ public class Tela02 extends JFrame {
         table = new JTable(tableModel);
         scrollPane.setViewportView(table);
 
-        // pra quando clica na linha da tabela abri a tela 03
+        // quando clica na linha da tabela abre a Tela03
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 int linhaSelecionada = table.getSelectedRow();
 
                 if (linhaSelecionada != -1) {
-                    // usa pra buscar o objeto na lista
-                    int idDoLanche = (int) table.getValueAt(linhaSelecionada, 0); 
-                    
-                    // encontra o objeto da lista
+                    int idDoLanche = (int) table.getValueAt(linhaSelecionada, 0);
+
                     Pedido pedidoSelecionado = Carrinho.listaDePedidos.stream()
-                        .filter(p -> p.getNumeroLanche() == idDoLanche)
-                        .findFirst()
-                        .orElse(null);
+                            .filter(p -> String.valueOf(p.getNumeroLanche())
+                            .equals(String.valueOf(idDoLanche)))
+                            .findFirst()
+                            .orElse(null);
 
                     if (pedidoSelecionado != null) {
-                        // pedido selecionado como o pedido em edição
                         Carrinho.pedidoEmEdicao = pedidoSelecionado;
-                        
+
                         Tela03 tela03 = new Tela03();
                         tela03.setVisible(true);
                     }
@@ -97,65 +99,70 @@ public class Tela02 extends JFrame {
 
         // abre a tela 04 
         JButton btnNewButton = new JButton("Comprar");
-        btnNewButton.addActionListener(e -> {
-            Tela04 tela04 = new Tela04();
-            tela04.setVisible(true);
-        });
         btnNewButton.setBounds(655, 269, 126, 23);
         contentPane.add(btnNewButton);
 
-        // cria um novo objeto e atualiza a tabela
-        btAdiciona.addActionListener(e -> {
-            String nomeLanche = tfNomeLanche.getText();
-
-            if (!nomeLanche.isEmpty()) {
-                // cria o objeto Pedido e adiciona ao carrinho
-                Pedido novoPedido = new Pedido(contador, nomeLanche);
-                Carrinho.adicionarPedido(novoPedido);
-
-                // Adiciona à tabela na tela usuario
-                tableModel.addRow(new Object[]{contador, nomeLanche, 40.0});
-                contador++;
-                tfNomeLanche.setText("");
-                
-                
+        btnNewButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Tela04 tela04 = new Tela04();
+                tela04.setVisible(true);
             }
         });
+
+        // cria um novo objeto e atualiza a tabela
+        btAdiciona.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                String nomeLanche = tfNomeLanche.getText();
+
+                if (!nomeLanche.isEmpty()) {
+                    Pedido novoPedido = new Pedido(contador, nomeLanche);
+                    Carrinho.adicionarPedido(novoPedido);
+
+                    tableModel.addRow(new Object[]{contador, nomeLanche, 40.0});
+                    contador++;
+                    tfNomeLanche.setText("");
+                }
+            }
+        });
+
         JLabel lblNewLabel_1 = new JLabel("X - Burguer");
         lblNewLabel_1.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_1.setBounds(70, 28, 113, 23);
         contentPane.add(lblNewLabel_1);
-        
+
         JLabel lblNewLabel_2 = new JLabel("X - Salada");
         lblNewLabel_2.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_2.setBounds(70, 73, 91, 39);
         contentPane.add(lblNewLabel_2);
-        
+
         JLabel lblNewLabel_3 = new JLabel("X - Egg");
         lblNewLabel_3.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_3.setBounds(267, 76, 84, 33);
         contentPane.add(lblNewLabel_3);
-        
+
         JLabel lblNewLabel_4 = new JLabel("X - Dog");
         lblNewLabel_4.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_4.setBounds(267, 23, 91, 33);
         contentPane.add(lblNewLabel_4);
-        
+
         JLabel lblNewLabel_5 = new JLabel("X - Frango");
         lblNewLabel_5.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_5.setBounds(438, 23, 113, 33);
         contentPane.add(lblNewLabel_5);
-        
+
         JLabel lblNewLabel_6 = new JLabel("X - Calabresa");
         lblNewLabel_6.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_6.setBounds(438, 81, 138, 23);
         contentPane.add(lblNewLabel_6);
-        
+
         JLabel lblNewLabel_7 = new JLabel("X - Bacon");
         lblNewLabel_7.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_7.setBounds(668, 20, 113, 39);
         contentPane.add(lblNewLabel_7);
-        
+
         JLabel lblNewLabel_8 = new JLabel("X - Tudo");
         lblNewLabel_8.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblNewLabel_8.setBounds(661, 73, 120, 39);

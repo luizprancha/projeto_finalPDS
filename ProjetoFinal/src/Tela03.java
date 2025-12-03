@@ -1,7 +1,8 @@
-// usa o objeto Pedido em edição
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.Font;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class Tela03 extends JFrame {
 
@@ -9,15 +10,15 @@ public class Tela03 extends JFrame {
     private JPanel contentPane;
 
     public Tela03() {
-        
-        // referencia do pedido na tela02
+
+        // referência do pedido na Tela02
         Pedido pedido = Carrinho.pedidoEmEdicao;
 
-        // pedido for nulo, não abre a tela
+        // se pedido for nulo, não abre a tela
         if (pedido == null) {
-             JOptionPane.showMessageDialog(null, "Nenhum lanche selecionado para edição.");
-             dispose();
-             return;
+            JOptionPane.showMessageDialog(null, "Nenhum lanche selecionado para edição.");
+            dispose();
+            return;
         }
 
         setTitle("Modificações lanche");
@@ -39,7 +40,7 @@ public class Tela03 extends JFrame {
         lblNewLabel_1.setBounds(449, 47, 91, 14);
         contentPane.add(lblNewLabel_1);
 
-        // CheckBoxes - Estado inicial lido do objeto Pedido
+        // CheckBoxes - Estado inicial do objeto Pedido
         JCheckBox cbTomate = new JCheckBox("Tomate", pedido.isTomate());
         cbTomate.setBounds(211, 85, 97, 23);
         contentPane.add(cbTomate);
@@ -64,17 +65,16 @@ public class Tela03 extends JFrame {
         lblNewLabel_2.setBounds(392, 85, 46, 14);
         contentPane.add(lblNewLabel_2);
 
-        JComboBox<String> cbCarnes = new JComboBox<>();
+        JComboBox<String> cbCarnes = new JComboBox<String>();
         cbCarnes.setBounds(459, 81, 104, 22);
         cbCarnes.addItem("1 Carne");
         cbCarnes.addItem("2 Carnes");
         cbCarnes.addItem("3 Carnes");
-        
-        // seta o item selecionado
-        cbCarnes.setSelectedItem(pedido.getQuantidadeCarneRaw()); 
+
+        // Seta o item selecionado
+        cbCarnes.setSelectedItem(pedido.getQuantidadeCarneRaw());
         contentPane.add(cbCarnes);
 
-        
         JLabel lblNewLabel_3 = new JLabel("Queijo:");
         lblNewLabel_3.setBounds(392, 161, 46, 14);
         contentPane.add(lblNewLabel_3);
@@ -90,44 +90,46 @@ public class Tela03 extends JFrame {
         ButtonGroup grupo = new ButtonGroup();
         grupo.add(rbSim);
         grupo.add(rbNao);
-        
-        // Seta o radio button
+
+        // Seta o radio button conforme o pedido
         if (pedido.isComQueijo()) {
             rbSim.setSelected(true);
         } else {
             rbNao.setSelected(true);
         }
 
-
         JButton btFinalizar = new JButton("Finalizar");
         btFinalizar.setBounds(279, 415, 89, 23);
         contentPane.add(btFinalizar);
 
-        // finaliza mas salva os pedidos no objeto pedido
-        btFinalizar.addActionListener(e -> {
+        // Finaliza e salva os dados no objeto Pedido (SEM lambda)
+        btFinalizar.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
 
-            // salva as seleções no objeto 'pedido'
-            pedido.setTomate(cbTomate.isSelected());
-            pedido.setPicles(cbPicles.isSelected());
-            pedido.setErvilha(cbErvilha.isSelected());
-            pedido.setMilho(cbMilho.isSelected());
-            pedido.setAlface(cbAlface.isSelected());
-           
-            String carneSelecionada = (String) cbCarnes.getSelectedItem();
-            pedido.setQuantidadeCarne(carneSelecionada);
+                // salva as seleções no objeto 'pedido'
+                pedido.setTomate(cbTomate.isSelected());
+                pedido.setPicles(cbPicles.isSelected());
+                pedido.setErvilha(cbErvilha.isSelected());
+                pedido.setMilho(cbMilho.isSelected());
+                pedido.setAlface(cbAlface.isSelected());
 
-            if (rbSim.isSelected()) {
-                pedido.setQueijo("Com queijo");
-            } else if (rbNao.isSelected()) {
-                pedido.setQueijo("Sem queijo");
-            } else {
-                pedido.setQueijo("Não informado");
+                String carneSelecionada = (String) cbCarnes.getSelectedItem();
+                pedido.setQuantidadeCarne(carneSelecionada);
+
+                if (rbSim.isSelected()) {
+                    pedido.setQueijo("Com queijo");
+                } else if (rbNao.isSelected()) {
+                    pedido.setQueijo("Sem queijo");
+                } else {
+                    pedido.setQueijo("Não informado");
+                }
+
+                // limpa a referência de edição
+                Carrinho.pedidoEmEdicao = null;
+
+                dispose(); // Fecha somente a Tela03
             }
-            
-            // limpa a referência de edição
-            Carrinho.pedidoEmEdicao = null; 
-
-            dispose(); // Fecha somente a Tela03
         });
     }
 }
