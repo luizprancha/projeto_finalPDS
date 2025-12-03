@@ -58,7 +58,7 @@ public class Tela02 extends JFrame {
         table = new JTable(tableModel);
         scrollPane.setViewportView(table);
 
-        // quando clica na linha da tabela abre a Tela03
+        // Quando clicar em uma linha, abre a Tela03
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -67,11 +67,15 @@ public class Tela02 extends JFrame {
                 if (linhaSelecionada != -1) {
                     int idDoLanche = (int) table.getValueAt(linhaSelecionada, 0);
 
-                    Pedido pedidoSelecionado = Carrinho.listaDePedidos.stream()
-                            .filter(p -> String.valueOf(p.getNumeroLanche())
-                            .equals(String.valueOf(idDoLanche)))
-                            .findFirst()
-                            .orElse(null);
+                    Pedido pedidoSelecionado = null;
+
+                    // Procura o pedido na lista SEM stream e SEM lambda
+                    for (Pedido p : Carrinho.listaDePedidos) {
+                        if (p.getNumeroLanche() == idDoLanche) {
+                            pedidoSelecionado = p;
+                            break;
+                        }
+                    }
 
                     if (pedidoSelecionado != null) {
                         Carrinho.pedidoEmEdicao = pedidoSelecionado;
@@ -97,7 +101,7 @@ public class Tela02 extends JFrame {
         btAdiciona.setBounds(134, 269, 154, 23);
         contentPane.add(btAdiciona);
 
-        // abre a tela 04 
+        // Abre a Tela04
         JButton btnNewButton = new JButton("Comprar");
         btnNewButton.setBounds(655, 269, 126, 23);
         contentPane.add(btnNewButton);
@@ -110,7 +114,7 @@ public class Tela02 extends JFrame {
             }
         });
 
-        // cria um novo objeto e atualiza a tabela
+        // Cria um novo pedido e adiciona na tabela
         btAdiciona.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -122,6 +126,7 @@ public class Tela02 extends JFrame {
                     Carrinho.adicionarPedido(novoPedido);
 
                     tableModel.addRow(new Object[]{contador, nomeLanche, 40.0});
+
                     contador++;
                     tfNomeLanche.setText("");
                 }
